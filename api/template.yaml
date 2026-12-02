@@ -8,6 +8,12 @@ Parameters:
   DbUser:
     Type: String
     Default: lambda_user
+  S3BucketName:
+    Type: String
+    Default: alter-classifiers-672791231237-us-east-1-an
+  S3BucketUserDataKey:
+    Type: String
+    Default: user_data.json
 
 Globals:
   Function:
@@ -141,6 +147,11 @@ Resources:
           - Effect: Allow
             Action: rds-db:connect
             Resource: !Sub arn:aws:rds-db:${AWS::Region}:${AWS::AccountId}:dbuser:${DbResourceId}/${DbUser}
+          - Effect: Allow
+            Action:
+              - s3:GetObject
+              - s3:PutObject
+            Resource: !Sub arn:aws:s3:::${S3BucketName}/*
       CodeUri: train_model/
       Handler: train_model.train_model
       Events:
@@ -158,6 +169,11 @@ Resources:
           - Effect: Allow
             Action: rds-db:connect
             Resource: !Sub arn:aws:rds-db:${AWS::Region}:${AWS::AccountId}:dbuser:${DbResourceId}/${DbUser}
+          - Effect: Allow
+            Action:
+              - s3:GetObject
+              - s3:PutObject
+            Resource: !Sub arn:aws:s3:::${S3BucketName}/*
       CodeUri: test_model/
       Handler: test_model.test_model
       Events:
@@ -175,6 +191,11 @@ Resources:
           - Effect: Allow
             Action: rds-db:connect
             Resource: !Sub arn:aws:rds-db:${AWS::Region}:${AWS::AccountId}:dbuser:${DbResourceId}/${DbUser}
+          - Effect: Allow
+            Action:
+              - s3:GetObject
+              - s3:PutObject
+            Resource: !Sub arn:aws:s3:::${S3BucketName}/*
       CodeUri: save_model_to_database/
       Handler: save_model_to_database.save_model_to_database
       Events:
@@ -226,6 +247,11 @@ Resources:
           - Effect: Allow
             Action: rds-db:connect
             Resource: !Sub arn:aws:rds-db:${AWS::Region}:${AWS::AccountId}:dbuser:${DbResourceId}/${DbUser}
+          - Effect: Allow
+            Action:
+              - s3:GetObject
+              - s3:PutObject
+            Resource: !Sub arn:aws:s3:::${S3BucketName}/*
       CodeUri: predict/
       Handler: predict.predict
       Events:

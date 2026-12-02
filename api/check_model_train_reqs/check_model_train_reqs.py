@@ -31,12 +31,12 @@ def response(code, body):
 
 def check_model_train_reqs(event, context):
     # user_id, username, last_train_notes_amount, old_f1, old_accuracy
-    query_params = event['queryStringParameters']
-    user_id = query_params.get("user_id")
-    username = query_params.get("username")
-    last_train_notes_amount = int(query_params.get("last_train_notes_amount"))
-    old_f1 = float(query_params.get("old_f1"))
-    old_accuracy = float(query_params.get("old_accuracy"))
+    body = json.loads(event['body']) 
+    user_id = body.get("user_id")
+    username = body.get("username")
+    last_train_notes_amount = int(body.get("last_train_notes_amount"))
+    old_f1 = float(body.get("old_f1"))
+    old_accuracy = float(body.get("old_accuracy"))
     try:
         auth_token = boto3.client('rds', region_name='us-east-2').generate_db_auth_token(DBHostname='ampersand.cluster-cp86uyi4mruo.us-east-2.rds.amazonaws.com', Port=5432, DBUsername='lambda_user', Region='us-east-2')
         conn = psycopg2.connect(
@@ -52,8 +52,8 @@ def check_model_train_reqs(event, context):
         alters = cur.fetchall()
         cur.execute('SELECT COUNT(note_id) FROM "Notes" WHERE user_id = %s', (user_id,))
         note_for_amount = cur.fetchall()
-        print(f"alters {alters[0][0]}")
-        print(f"note_for_amount {note_for_amount[0][0]}")
+        # print(f"alters {alters[0][0]}")
+        # print(f"note_for_amount {note_for_amount[0][0]}")
         # if alters[0][0] >= 2 and ((last_train_notes_amount != 0 and note_for_amount[0][0] >= (last_train_notes_amount*1.5)) or note_for_amount[0][0] % 10 == 0):
         if alters[0][0] >= 2 and ((last_train_notes_amount != 0 and note_for_amount[0][0] >= (last_train_notes_amount*1.5)) or note_for_amount[0][0] == note_for_amount[0][0]):
             cur.execute('SELECT n_key FROM "Users" WHERE user_id = %s', (user_id,))
@@ -78,7 +78,7 @@ def check_model_train_reqs(event, context):
                 "old_accuracy": old_accuracy
             })
     except Exception as e:
-        print(f"error checking if we should train {e}")
+        logging.error(f"error checking if we should train {e}")
     finally:
         if conn:
             cur.close()

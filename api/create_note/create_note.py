@@ -69,7 +69,7 @@ def create_note(event, context):
             "old_f1": old_f1,
             "old_accuracy": old_accuracy
         })
-        # return response(201, {"message": "Note created successfully"})
+        return response(201, {"message": "Note created successfully"})
     except Exception as e:
         return response(500, {"error": str(e)})
     finally:
