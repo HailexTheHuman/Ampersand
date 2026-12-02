@@ -39,15 +39,15 @@ def can_predict(event, context):
         user = cur.fetchone()
         # https://z0x5iyn8v6.execute-api.us-east-2.amazonaws.com/Prod/check_model_train_reqs
         # check_model_train_reqs(user[0], username, user[1], user[2], user[3])
-        response = requests.post("https://z0x5iyn8v6.execute-api.us-east-2.amazonaws.com/Prod/check_model_train_reqs", json={
-            "user_id": user[0],
-            "username": username,
-            "last_train_notes_amount": user[1],
-            "f1": user[2],
-            "accuracy": user[3]
-        })
-        if response.status_code != 200:
-            raise Exception("Debugging: check_model_train_reqs fetch not implemented")
+        # responseGot = requests.post("https://z0x5iyn8v6.execute-api.us-east-2.amazonaws.com/Prod/", json={
+        #     "user_id": user[0],
+        #     "username": username,
+        #     "last_train_notes_amount": user[1],
+        #     "f1": user[2],
+        #     "accuracy": user[3]
+        # })
+        # if responseGot.status_code != 200:
+        #     return response(responseGot.status_code, {"error": responseGot.text})
         cur.execute('SELECT model_path FROM "Users" WHERE username = %s', (username,))
         user = cur.fetchone()
         model_path = user[0]

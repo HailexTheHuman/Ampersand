@@ -10,8 +10,9 @@ export default async function Page() {
     const cookieStore = await cookies()
     const username = cookieStore.get("username")?.value
 
-    const respone = await fetch(`https://z0x5iyn8v6.execute-api.us-east-2.amazonaws.com/Prod/canPredict?username=${username}`);
+    const respone = await fetch(`https://z0x5iyn8v6.execute-api.us-east-2.amazonaws.com/Prod/can_predict?username=${username}`);
     let jsonRes = await respone.json()
+    // console.log("can predict response:", jsonRes)
     const canPredict = jsonRes.can_predict
 
     const detectedZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
