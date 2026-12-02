@@ -54,8 +54,8 @@ def check_model_train_reqs(event, context):
         note_for_amount = cur.fetchall()
         # print(f"alters {alters[0][0]}")
         # print(f"note_for_amount {note_for_amount[0][0]}")
-        # if alters[0][0] >= 2 and ((last_train_notes_amount != 0 and note_for_amount[0][0] >= (last_train_notes_amount*1.5)) or note_for_amount[0][0] % 10 == 0):
-        if alters[0][0] >= 2 and ((last_train_notes_amount != 0 and note_for_amount[0][0] >= (last_train_notes_amount*1.5)) or note_for_amount[0][0] == note_for_amount[0][0]):
+        if alters[0][0] >= 2 and ((last_train_notes_amount != 0 and note_for_amount[0][0] >= (last_train_notes_amount*1.5)) or note_for_amount[0][0] % 10 == 0):
+        # if alters[0][0] >= 2 and ((last_train_notes_amount != 0 and note_for_amount[0][0] >= (last_train_notes_amount*1.5)) or note_for_amount[0][0] == note_for_amount[0][0]):
             cur.execute('SELECT n_key FROM "Users" WHERE user_id = %s', (user_id,))
             user = cur.fetchone()
             n_key = user[0].encode('utf-8')

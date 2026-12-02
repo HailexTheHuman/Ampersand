@@ -18,6 +18,7 @@ export async function predict(prevState, formData) {
             body: JSON.stringify({ username:username, note: note})
         });
         let resJson = await respone.json()
+        console.log("predict response:", resJson)
         let total = 0.0
         resJson.predictions.forEach(prediction => {
             total += prediction.likelyhood

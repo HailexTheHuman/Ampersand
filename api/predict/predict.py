@@ -42,6 +42,7 @@ def predict(event, context):
         cur.execute('SELECT model_path FROM "Users" WHERE username = %s', (username,))
         user = cur.fetchone()
         model_path = user[0]
+        logger.info(f"model path: {model_path}")
     except Exception as e:
         return response(500, {"error": str(e)})
     finally:
@@ -50,10 +51,13 @@ def predict(event, context):
             conn.close()
     try:
         model = None
-        with fs().open(f"{model_path}/model.pkl", "rb") as f:
+        logger.info(f"loading model from {model_path}")
+        with fs().open(f"{model_path}", "rb") as f:
             model = joblib.load(f)
+        logger.info(f"model loaded")
         vectorizer = HashingVectorizer()
-        document_term_matrix = vectorizer.fit_transform([text])
+        logger.info(f"vectorizing text")
+        document_term_matrix = vectorizer.transform([text])
         most_likely_prediction = model.predict(document_term_matrix)
         probabilities = model.predict_proba(document_term_matrix)
         predictions = [{'name':str(model.classes_[i]), 'likelyhood':float(probabilities[0][i])} for i in range(len(model.classes_))]

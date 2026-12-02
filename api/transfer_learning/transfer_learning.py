@@ -96,8 +96,8 @@ def transfer_learning(event, context):
         logger.error(f"error trying to test: {e}")
     f1 = test_response.json().get("f1")
     score = test_response.json().get("score")
-    # if f1 > 0.65 and score > 0.65:
-    if f1 > 0 and score > 0:
+    if f1 > 0.65 and score > 0.65:
+    # if f1 > 0 and score > 0:
         if f1 > old_f1 and score >old_accuracy:
             path = f'alter-classifiers-672791231237-us-east-1-an/'
             # save_model(model, model_path=path)

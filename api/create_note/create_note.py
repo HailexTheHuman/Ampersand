@@ -62,13 +62,13 @@ def create_note(event, context):
         old_f1 = user[3]
         old_accuracy = user[4]
         # check_model_train_requirements(user_id, username, last_train_notes_amount, old_f1, old_accuracy)
-        response_checked = requests.post("https://z0x5iyn8v6.execute-api.us-east-2.amazonaws.com/Prod/check_model_train_reqs", json={
-            "user_id": user_id,
-            "username": username,
-            "last_train_notes_amount": last_train_notes_amount,
-            "old_f1": old_f1,
-            "old_accuracy": old_accuracy
-        })
+        # response_checked = requests.post("https://z0x5iyn8v6.execute-api.us-east-2.amazonaws.com/Prod/check_model_train_reqs", json={
+        #     "user_id": user_id,
+        #     "username": username,
+        #     "last_train_notes_amount": last_train_notes_amount,
+        #     "old_f1": old_f1,
+        #     "old_accuracy": old_accuracy
+        # })
         return response(201, {"message": "Note created successfully"})
     except Exception as e:
         return response(500, {"error": str(e)})

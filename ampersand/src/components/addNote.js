@@ -26,8 +26,8 @@ export async function addNote(prevstate, formData) {
     if (!username || !note || !author) return
 
     if (note && author) {
-        const respone = await fetch('http://localhost:8080/note', {
-        // const respone = await fetch('https://z0x5iyn8v6.execute-api.us-east-2.amazonaws.com/Prod/note', {
+        // const respone = await fetch('http://localhost:8080/note', {
+        const respone = await fetch('https://z0x5iyn8v6.execute-api.us-east-2.amazonaws.com/Prod/note', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
